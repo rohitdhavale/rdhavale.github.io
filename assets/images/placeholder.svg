@@ -1,0 +1,15 @@
+<!--
+  File: assets/images/placeholder.svg
+  Purpose: Generic pastel placeholder image. Inline-friendly SVG kept as a
+           file so it can be referenced by future pages without external URLs.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Placeholder image">
+  <rect width="400" height="240" fill="#FFD6A5"/>
+  <circle cx="140" cy="110" r="60" fill="#FF8FAB"/>
+  <circle cx="220" cy="100" r="55" fill="#A0E7E5"/>
+  <circle cx="180" cy="140" r="50" fill="#CDB4DB"/>
+  <polygon points="100,170 300,170 200,230" fill="#7A2A44" opacity="0.85"/>
+  <text x="50%" y="38" text-anchor="middle"
+        font-family="-apple-system, Segoe UI, Roboto, sans-serif"
+        font-size="16" fill="#2B2B3A">Super Ice Creams — placeholder</text>
+</svg>

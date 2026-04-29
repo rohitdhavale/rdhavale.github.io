@@ -1,0 +1,104 @@
+<!--
+  File: pages/request-flavor.html
+  Purpose: Lets visitors propose a new ice cream flavor. The submitted
+           text is validated client-side against a list of plausible
+           ice-cream-related keywords. Valid suggestions are appended
+           to the menu (persisted in localStorage). Invalid entries
+           show a friendly "we'll check" prompt.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Ice Creams — Request a Flavor</title>
+  <meta name="description" content="Suggest a new ice cream flavor for the Super Ice Creams menu." />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="Super Ice Creams home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+            <circle cx="16" cy="11" r="8" fill="#FF8FAB"/>
+            <circle cx="11" cy="9"  r="4" fill="#FFD6A5"/>
+            <circle cx="20" cy="9"  r="4" fill="#A0E7E5"/>
+            <polygon points="8,17 24,17 16,30" fill="#CDB4DB"/>
+          </svg>
+        </span>
+        <span class="brand__name">Super Ice Creams</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Toggle navigation</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="primary-nav__list">
+          <li><a href="../index.html" class="primary-nav__link">Home</a></li>
+          <li><a href="menu.html" class="primary-nav__link">Menu</a></li>
+          <li><a href="recipes.html" class="primary-nav__link">Recipes</a></li>
+          <li><a href="request-flavor.html" class="primary-nav__link is-active" aria-current="page">Request Flavor</a></li>
+          <li><a href="about.html" class="primary-nav__link">About Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <header class="page-head">
+      <h1 class="page-head__title">Request a New Flavor</h1>
+      <p class="page-head__lede">
+        Got a flavor idea you'd love to see in our case? Tell us about it.
+        Valid suggestions get added to the menu instantly.
+      </p>
+    </header>
+
+    <section aria-labelledby="request-form-title">
+      <h2 id="request-form-title" class="visually-hidden">Flavor request form</h2>
+
+      <form id="request-flavor-form" class="request-form" novalidate>
+        <div class="form-field">
+          <label for="flavor-name" class="form-field__label">New flavor</label>
+          <input
+            id="flavor-name"
+            name="flavor"
+            type="text"
+            class="form-field__input"
+            placeholder="e.g. Toasted Almond Honey"
+            autocomplete="off"
+            aria-describedby="flavor-help flavor-feedback"
+            required
+          />
+          <p id="flavor-help" class="form-field__help">
+            Try ingredients, fruits, herbs, or classic dessert names.
+          </p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary">Submit Flavor</button>
+        </div>
+
+        <!-- Inline feedback (success / try-again message) -->
+        <p id="flavor-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Super Ice Creams — Wireframe demo.</p>
+      <p class="site-footer__muted">Mock content for demo purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/chatbot.js"></script>
+  <script src="../js/request-flavor.js"></script>
+</body>
+</html>
