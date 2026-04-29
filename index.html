@@ -1,0 +1,104 @@
+<!--
+  File: index.html
+  Purpose: Home (landing) page for the Super Ice Creams wireframe portal.
+           Shares the global header/nav and footer with all other pages.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Ice Creams — Home</title>
+  <meta name="description" content="Super Ice Creams — playful pastel ice cream shop. Browse our flavor menu and recipes." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared header / nav (duplicated across pages by design — wireframe) -->
+  <header class="site-header" role="banner">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Super Ice Creams home">
+        <span class="brand__mark" aria-hidden="true">
+          <!-- Inline SVG ice-cream cone (no external assets) -->
+          <svg width="32" height="32" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+            <circle cx="16" cy="11" r="8" fill="#FF8FAB"/>
+            <circle cx="11" cy="9"  r="4" fill="#FFD6A5"/>
+            <circle cx="20" cy="9"  r="4" fill="#A0E7E5"/>
+            <polygon points="8,17 24,17 16,30" fill="#CDB4DB"/>
+          </svg>
+        </span>
+        <span class="brand__name">Super Ice Creams</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Toggle navigation</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="primary-nav__list">
+          <li><a href="index.html" class="primary-nav__link is-active" aria-current="page">Home</a></li>
+          <li><a href="pages/menu.html" class="primary-nav__link">Menu</a></li>
+          <li><a href="pages/recipes.html" class="primary-nav__link">Recipes</a></li>
+          <li><a href="pages/request-flavor.html" class="primary-nav__link">Request Flavor</a></li>
+          <li><a href="pages/about.html" class="primary-nav__link">About Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title">Scoops of joy,<br/>made fresh daily.</h1>
+        <p class="hero__lede">
+          Welcome to <strong>Super Ice Creams</strong> — a playful little shop with
+          big flavor energy. Pastel sprinkles, real ingredients, zero fuss.
+        </p>
+        <p class="hero__cta">
+          <a class="btn btn--primary" href="pages/menu.html">View the Menu</a>
+          <a class="btn btn--ghost" href="pages/recipes.html">Browse Recipes</a>
+        </p>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <!-- Inline decorative SVG, no external image -->
+        <svg viewBox="0 0 220 220" width="100%" height="100%" focusable="false" aria-hidden="true">
+          <circle cx="110" cy="110" r="100" fill="#FFD6A5"/>
+          <circle cx="80"  cy="95"  r="40"  fill="#FF8FAB"/>
+          <circle cx="135" cy="90"  r="38"  fill="#A0E7E5"/>
+          <circle cx="115" cy="125" r="34"  fill="#CDB4DB"/>
+          <polygon points="60,140 160,140 110,210" fill="#7A2A44" opacity="0.85"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Featured flavors (rendered from mock data via home.js) -->
+    <section class="section" aria-labelledby="featured-title">
+      <div class="section__head">
+        <h2 id="featured-title" class="section__title">Featured Flavors</h2>
+        <a class="section__link" href="pages/menu.html">See all flavors →</a>
+      </div>
+
+      <!-- MOCK: featured flavors are populated by js/home.js from a mock array -->
+      <ul id="featured-list" class="card-grid" aria-live="polite">
+        <!-- JS will inject flavor cards here -->
+      </ul>
+    </section>
+  </main>
+
+  <!-- Shared footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Super Ice Creams — Wireframe demo.</p>
+      <p class="site-footer__muted">Mock content for demo purposes only.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
